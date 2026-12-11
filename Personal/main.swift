@@ -142,7 +142,7 @@ final class PetView: NSView {
     override func menu(for event: NSEvent) -> NSMenu? {
         let m = NSMenu()
         if pet.hasPrefix("Eevee_") {
-            for species in evolutions where !controller.hidden.contains(species + (pet.hasSuffix("_Shiny") ? "_Shiny" : "")) {
+            for species in evolutions {
                 let item = m.addItem(withTitle:"Evolve into " + species, action:#selector(evolve(_:)),keyEquivalent:"")
                 item.target = self
                 item.representedObject = species + (pet.hasSuffix("_Shiny") ? "_Shiny" : "")
@@ -190,8 +190,42 @@ final class Controller: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let settingsKey = "desktopPetSelectionV1"
     private var savingSelection = false
     private var visibilityItems = [String:NSMenuItem]()
-    private(set) var hidden = Set<String>()
-    private var allHidden = false
+    private let displayMenu = NSMenu(title:"Move to Display")
+    private let displayKey = "desktopPetDisplayUUID"
+    private func displayID(_ screen: NSScreen) -> String? {
+        guard let number = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber,
+              let uuid = CGDisplayCreateUUIDFromDisplayID(number.uint32Value)?.takeRetainedValue() else { return nil }
+        return CFUUIDCreateString(nil, uuid) as String
+    }
+    private var preferredScreen: NSScreen? {
+        guard let id = UserDefaults.standard.string(forKey:displayKey) else { return nil }
+        return NSScreen.screens.first { displayID($0) == id }
+    }
+    @objc func movePets(_ item: NSMenuItem) {
+        guard let id = item.representedObject as? String,
+              let screen = NSScreen.screens.first(where:{ displayID($0) == id }) else { return }
+        UserDefaults.standard.set(id,forKey:displayKey)
+        let target = screen.visibleFrame
+        for panel in windows {
+            let source = panel.screen?.visibleFrame ?? target
+            let fraction = (panel.frame.minX - source.minX) / max(1,source.width - panel.frame.width)
+            panel.setFrameOrigin(NSPoint(x:target.minX + min(1,max(0,fraction)) * max(0,target.width-panel.frame.width),y:target.minY))
+        }
+    }
+    private func populateDisplays() {
+        displayMenu.removeAllItems()
+        let screens = NSScreen.screens
+        let current = windows.isEmpty ? preferredScreen : windows.first?.screen
+        for (i,screen) in screens.enumerated() {
+            guard let id = displayID(screen) else { continue }
+            let duplicate = screens.filter { $0.localizedName == screen.localizedName }.count > 1
+            let name = duplicate ? "\(screen.localizedName) (\(i+1))" : screen.localizedName
+            let item = displayMenu.addItem(withTitle:name,action:#selector(movePets(_:)),keyEquivalent:"")
+            item.representedObject = id
+            item.target = self
+            if current == screen && windows.allSatisfy({ $0.screen == screen }) { item.state = .on }
+        }
+    }
     private var hideAllItem: NSMenuItem!
     private let sizeLabel = NSTextField(labelWithString:"")
     private func sizeControl() -> NSMenuItem {
@@ -244,6 +278,8 @@ final class Controller: NSObject, NSApplicationDelegate, NSMenuDelegate {
             all.representedObject = shiny
         }
         menu.addItem(.separator())
+        menu.addItem(withTitle:"Move to Display",action:nil,keyEquivalent:"").submenu = displayMenu
+        displayMenu.delegate = self
         menu.addItem(sizeControl())
         menu.addItem(.separator())
         hideAllItem = menu.addItem(withTitle:"Hide All Eevee Friends",action:#selector(toggleAll),keyEquivalent:"")
@@ -256,11 +292,12 @@ final class Controller: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(withTitle:"Quit Eevee Friends",action:#selector(NSApplication.terminate(_:)),keyEquivalent:"q")
         status.menu = menu
         if let saved = UserDefaults.standard.dictionary(forKey:settingsKey),
-           let roster = saved["roster"] as? [String], let hiddenSpecies = saved["hidden"] as? [String] {
-            hidden = Set(saved["hiddenVariants"] as? [String] ?? pets.keys.filter { hiddenSpecies.contains(speciesName($0)) })
-            allHidden = saved["allHidden"] as? Bool ?? false
-            for pet in roster where pets[pet] != nil { spawn(pet) }
-            savingSelection = true
+           let roster = saved["roster"] as? [String] {
+            let hiddenSpecies = saved["hidden"] as? [String] ?? []
+            let hidden = Set(saved["hiddenVariants"] as? [String] ?? pets.keys.filter { hiddenSpecies.contains(speciesName($0)) })
+            if saved["allHidden"] as? Bool != true {
+                for pet in roster where pets[pet] != nil && !hidden.contains(pet) { spawn(pet) }
+            }
         } else {
             spawn("Eevee_Female")
             if CommandLine.arguments.contains("--family") { evolutions.forEach { spawn($0) } }
@@ -273,6 +310,7 @@ final class Controller: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
     func menuNeedsUpdate(_ menu: NSMenu) {
+        if menu === displayMenu { populateDisplays(); return }
         guard #available(macOS 13, *), let item = menu.items.first(where:{ $0.action == #selector(toggleLogin(_:)) }) else { return }
         switch SMAppService.mainApp.status {
         case .enabled: item.state = .on
@@ -301,32 +339,27 @@ final class Controller: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let menu = item.menu { menuNeedsUpdate(menu) }
     }
     func refreshVisibility() {
-        hideAllItem.title = allHidden ? "Show Eevee Friends" : "Hide All Eevee Friends"
+        hideAllItem.title = windows.isEmpty ? "Show All Eevee Friends" : "Hide All Eevee Friends"
         for (pet,item) in visibilityItems {
             let exists = windows.contains { ($0.contentView as? PetView)?.pet == pet }
-            item.state = exists && !hidden.contains(pet) ? .on : .off
+            item.state = exists ? .on : .off
         }
     }
     func remember() {
         guard savingSelection else { return }
         let roster = windows.compactMap { ($0.contentView as? PetView)?.pet }
-        UserDefaults.standard.set(["roster":roster,"hidden":[],"hiddenVariants":hidden.sorted(),"allHidden":allHidden],forKey:settingsKey)
-    }
-    private func updatePanels() {
-        for panel in windows {
-            guard let pet = (panel.contentView as? PetView)?.pet else { continue }
-            if allHidden || hidden.contains(pet) { panel.orderOut(nil) }
-            else if !panel.isVisible { panel.orderFrontRegardless() }
-        }
-        refreshVisibility()
-        remember()
+        UserDefaults.standard.set(["roster":roster],forKey:settingsKey)
     }
     func select(_ selected: Bool, pet: String) {
+        let matching = windows.filter { ($0.contentView as? PetView)?.pet == pet }
         if selected {
-            hidden.remove(pet)
-            if !windows.contains(where:{ ($0.contentView as? PetView)?.pet == pet }) { spawn(pet) }
-        } else { hidden.insert(pet) }
-        updatePanels()
+            if matching.isEmpty { spawn(pet) }
+        } else {
+            matching.forEach { $0.close() }
+            windows.removeAll { ($0.contentView as? PetView)?.pet == pet }
+            refreshVisibility()
+            remember()
+        }
     }
     @objc func togglePet(_ sender: NSMenuItem) {
         guard let pet = sender.representedObject as? String else { return }
@@ -337,11 +370,17 @@ final class Controller: NSObject, NSApplicationDelegate, NSMenuDelegate {
         for pet in pets.keys.sorted() where pet.contains("_Shiny") == shiny { select(true,pet:pet) }
     }
     @objc func toggleAll() {
-        allHidden.toggle()
-        updatePanels()
+        if windows.isEmpty {
+            for pet in pets.keys.sorted() { spawn(pet) }
+        } else {
+            windows.forEach { $0.close() }
+            windows.removeAll()
+            refreshVisibility()
+            remember()
+        }
     }
     func spawn(_ pet: String) {
-        guard let screen = NSScreen.screens.first(where: { $0.frame.contains(NSEvent.mouseLocation) }) ?? NSScreen.main else { return }
+        guard let screen = preferredScreen ?? NSScreen.screens.first(where: { $0.frame.contains(NSEvent.mouseLocation) }) ?? NSScreen.main else { return }
         let view = PetView(pet)
         let w = NSPanel(contentRect:view.frame,styleMask:[.borderless,.nonactivatingPanel],backing:.buffered,defer:false)
         w.isOpaque = false
@@ -356,7 +395,7 @@ final class Controller: NSObject, NSApplicationDelegate, NSMenuDelegate {
         w.setFrameOrigin(NSPoint(x:floor.minX + max(0,floor.width-view.frame.width)*CGFloat.random(in:0.15...0.85),y:floor.minY))
         windows.append(w)
         view.start("Walk")
-        if !allHidden && !hidden.contains(pet) { w.orderFrontRegardless() }
+        w.orderFrontRegardless()
         refreshVisibility()
         remember()
     }

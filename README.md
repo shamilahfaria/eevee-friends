@@ -14,9 +14,9 @@ The bundled artwork also includes individual Pokémon Mystery Dungeon contributo
 
 [![Download the complete nine-pet Mac app](docs/download.svg)](https://github.com/shamilahfaria/eevee-friends/releases/latest/download/Eevee-Friends-All-Nine.zip)
 
-**Personal Mac edition · all nine companions included.** Unzip the download, move **Eevee Friends** to Applications, and open it. In the 🐾 menu, pick your companions under **Classic** and **Shiny**. Drag the **Size** slider to resize the family together, or choose **Hide All Eevee Friends** to tuck them away until you want them back. On macOS 13 or later, **Open at Login** brings your selection back when you sign in. Right-click a pet to try its trick.
+**Personal Mac edition · all nine companions included.** Unzip the download, move **Eevee Friends** to Applications, and open it. In the 🐾 menu, pick your companions under **Classic** and **Shiny**. **Hide All Eevee Friends** clears every checkmark. From there, pick a single pet or choose **Show All Eevee Friends** to select all 21 variants. Use **Move to Display** to move the family to another monitor. New pets appear on the chosen display while it is connected. Drag the **Size** slider to resize everyone together. On macOS 13 or later, **Open at Login** brings your selection back when you sign in. Right-click a pet to try its trick.
 
-[Watch the meadow film](https://github.com/shamilahfaria/eevee-friends/releases/download/v1.2.0-personal/Nine-in-the-Meadow.webm) · [Release details](https://github.com/shamilahfaria/eevee-friends/releases/tag/v1.3.0) · [Artwork credits](ARTWORK.md)
+[Watch the meadow film](https://github.com/shamilahfaria/eevee-friends/releases/download/v1.2.0-personal/Nine-in-the-Meadow.webm) · [Release details](https://github.com/shamilahfaria/eevee-friends/releases/tag/v1.4.0) · [Artwork credits](ARTWORK.md)
 
 ## Meet the family
 
