@@ -10,19 +10,19 @@
 
 **The illustrations.** I sourced Pokémon’s Dream World illustrations and official portraits through the **PokéAPI sprites archive**. The full-body Dream World Leafeon is the starting point for her animated pet. Original-series Pokémon anime artwork from **Bulbagarden Archives** provided the side-profile reference for Vaporeon. [Dream World Leafeon](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/other/dream-world/470.svg) · [Dream World collection](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/dream-world) · [Official portraits](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/official-artwork) · [Vaporeon reference](https://archives.bulbagarden.net/wiki/File:134Vaporeon_OS_anime_2.png)
 
-**Pixel sprites.** The alternate pixel look draws on portraits from my Slackmoji collection and animated Pokémon Black and White sprites archived by PokéAPI. The build also carries individual contributor credits for its Pokémon Mystery Dungeon sprite adaptations. [Black and White sprites](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/versions/generation-v/black-white/animated) · [SpriteCollab artists and source sheets](docs/spritecollab-credits.txt)
+The bundled artwork also includes individual Pokémon Mystery Dungeon contributor credits. [SpriteCollab artists and source sheets](docs/spritecollab-credits.txt)
 
-[![Download the complete nine-pet Mac app](docs/download.svg)](https://github.com/shamilahfaria/eevee-friends/releases/download/v1.2.0-personal/Eevee-Friends-All-Nine.zip)
+[![Download the complete nine-pet Mac app](docs/download.svg)](https://github.com/shamilahfaria/eevee-friends/releases/latest/download/Eevee-Friends-All-Nine.zip)
 
-**Personal Mac edition · all nine companions included.** Unzip the download and open **Eevee Friends**. The app contains the same sprites, tricks and shiny variants as the installed desktop build. In the paw menu, choose the option to add the family. Right-click a pet to play or rest, or drag it to a new spot.
+**Personal Mac edition · all nine companions included.** Unzip the download, move **Eevee Friends** to Applications, and open it. In the 🐾 menu, pick your companions under **Classic** and **Shiny**. Drag the **Size** slider to resize the family together, or choose **Hide All Eevee Friends** to tuck them away until you want them back. On macOS 13 or later, **Open at Login** brings your selection back when you sign in. Right-click a pet to try its trick.
 
-[Watch the meadow film](https://github.com/shamilahfaria/eevee-friends/releases/download/v1.2.0-personal/Nine-in-the-Meadow.webm) · [Release details](https://github.com/shamilahfaria/eevee-friends/releases/tag/v1.2.0-personal) · [Artwork credits](ARTWORK.md)
+[Watch the meadow film](https://github.com/shamilahfaria/eevee-friends/releases/download/v1.2.0-personal/Nine-in-the-Meadow.webm) · [Release details](https://github.com/shamilahfaria/eevee-friends/releases/tag/v1.3.0) · [Artwork credits](ARTWORK.md)
 
 ## Meet the family
 
 | Companion | Its little trick |
 | --- | --- |
-| Eevee | Waves hello with both front paws. |
+| Eevee | Male Eevee waves hello. Female Eevee scratches her ear with a hind paw. |
 | Vaporeon | Blows a bubble and watches it drift past its nose. |
 | Jolteon | Braces its paws and sends a Thunderbolt into a tiny cloud. |
 | Flareon | Breathes a curling flame and watches the ember rise. |
