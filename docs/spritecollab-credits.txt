@@ -1,0 +1,57 @@
+Additional sprites from PMD SpriteCollab
+https://github.com/PMDCollab/SpriteCollab
+https://creativecommons.org/licenses/by-nc/4.0/
+Adaptation: side-view frames extracted and enlarged for desktop animation.
+
+Leafeon
+https://github.com/PMDCollab/SpriteCollab/tree/master/sprite/0470
+CHUNSOFT https://www.spike-chunsoft.com/
+baronessfaron 
+
+Leafeon_Shiny
+https://github.com/PMDCollab/SpriteCollab/tree/master/sprite/0470/0000/0001
+<@!195280695009083392> 
+Emboarger 
+baronessfaron 
+
+Glaceon
+https://github.com/PMDCollab/SpriteCollab/tree/master/sprite/0471
+CHUNSOFT https://www.spike-chunsoft.com/
+JFain 
+baronessfaron 
+
+Glaceon_Shiny
+https://github.com/PMDCollab/SpriteCollab/tree/master/sprite/0471/0000/0001
+<@!195280695009083392> 
+Morei https://bsky.app/profile/murpia57.bsky.social
+baronessfaron 
+
+Vaporeon
+https://github.com/PMDCollab/SpriteCollab/tree/master/sprite/0134
+CHUNSOFT https://www.spike-chunsoft.com/
+
+Vaporeon_Shiny
+https://github.com/PMDCollab/SpriteCollab/tree/master/sprite/0134/0000/0001
+Emmuffin https://twitter.com/Ernmuffin
+
+Jolteon
+https://github.com/PMDCollab/SpriteCollab/tree/master/sprite/0135
+CHUNSOFT https://www.spike-chunsoft.com/
+dmDash 
+
+Jolteon_Shiny
+https://github.com/PMDCollab/SpriteCollab/tree/master/sprite/0135/0000/0001
+Lovi <@95650095034273792>
+Morei https://bsky.app/profile/murpia57.bsky.social
+
+Flareon
+https://github.com/PMDCollab/SpriteCollab/tree/master/sprite/0136
+CHUNSOFT https://www.spike-chunsoft.com/
+Ginnie 
+JFain 
+
+Flareon_Shiny
+https://github.com/PMDCollab/SpriteCollab/tree/master/sprite/0136/0000/0001
+Tacocoa <@234720295292895232>
+ShyStarryRain 
+FlowerSnek https://twitter.com/EthanLac13

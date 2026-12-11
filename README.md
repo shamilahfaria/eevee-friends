@@ -2,6 +2,16 @@
 
 ![Eevee and all eight Eeveelutions playing in a wildflower meadow](docs/nine-in-the-meadow.gif)
 
+## Where these little friends came from
+
+**Original Shimeji.** This started with *Evolvable Eevee*. **Cachomon** drew the original pets, **Kilkakon** scripted them, and the **Shimeji Campaign** commissioned the pack. Their Eevee, Espeon, Sylveon and Umbreon are the heart of this meadow. Espeon’s poses and timing also guided the movement of the other companions. [Visit the artists’ original project](https://www.cachomon.com/shimeji.php?id=166)
+
+**My Mac edition.** I wanted the whole Eevee family wandering across my Mac, so I built a native desktop player around the original pack and adapted five more companions to join them. I added little things to watch for when they stop walking. Leafeon blows a leaf into the air, Flareon puffs a flame, and Vaporeon watches a bubble drift past her nose.
+
+**The illustrations.** I sourced Pokémon’s Dream World illustrations and official portraits through the **PokéAPI sprites archive**. The full-body Dream World Leafeon is the starting point for her animated pet. Original-series Pokémon anime artwork from **Bulbagarden Archives** provided the side-profile reference for Vaporeon. [Dream World Leafeon](https://github.com/PokeAPI/sprites/blob/master/sprites/pokemon/other/dream-world/470.svg) · [Dream World collection](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/dream-world) · [Official portraits](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/other/official-artwork) · [Vaporeon reference](https://archives.bulbagarden.net/wiki/File:134Vaporeon_OS_anime_2.png)
+
+**Pixel sprites.** The alternate pixel look draws on portraits from my Slackmoji collection and animated Pokémon Black and White sprites archived by PokéAPI. The build also carries individual contributor credits for its Pokémon Mystery Dungeon sprite adaptations. [Black and White sprites](https://github.com/PokeAPI/sprites/tree/master/sprites/pokemon/versions/generation-v/black-white/animated) · [SpriteCollab artists and source sheets](docs/spritecollab-credits.txt)
+
 [![Download the complete nine-pet Mac app](docs/download.svg)](https://github.com/shamilahfaria/eevee-friends/releases/download/v1.2.0-personal/Eevee-Friends-All-Nine.zip)
 
 **Personal Mac edition · all nine companions included.** Unzip the download and open **Eevee Friends**. The app contains the same sprites, tricks and shiny variants as the installed desktop build. In the paw menu, choose the option to add the family. Right-click a pet to play or rest, or drag it to a new spot.
