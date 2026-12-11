@@ -26,3 +26,7 @@ The personal build has a second appearance using [PokeAPI sprite assets](https:/
 - `poke/` with `<number>-shiny.png` for all nine, and `<number>-normal.gif` and `<number>-shiny.gif` from the animated Black and White directories for each species except Sylveon. Numbers are unpadded National Pokédex numbers. Sylveon uses its portrait with a hop.
 
 The default is the smooth Shimeji appearance.
+
+## Public download and site art
+
+The download includes a separately drawn starter Eevee with a cream ruff and brown-tipped ears. Its vector master is `Starter-art.svg`. The included PNGs are in `Starter/`. The meadow, moonlit hill and postage illustrations were drawn for this project. The public player loads the Cachomon pack from a visitor’s own Mac. The personal edition also uses full-body Pokémon Dream World Leafeon artwork sourced through PokeAPI. Pokémon and Eevee belong to their respective rights holders.

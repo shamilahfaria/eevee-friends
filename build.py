@@ -69,7 +69,7 @@ with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         if (art/'pixel-icons').is_dir() and (art/'poke').is_dir():
             for name in ('pixel-icons','poke'): (Path('work')/name).symlink_to(art/name)
             run('slack_style')
-    subprocess.run(['swiftc','-O',ROOT/'Sources/main.swift','-o',app/'Contents/MacOS/EeveeFriends'],check=True)
+    subprocess.run(['swiftc','-O',ROOT/'Sources/main.swift',ROOT/'Sources/Pack.swift','-o',app/'Contents/MacOS/EeveeFriends'],check=True)
     subprocess.run(['codesign','--force','--sign','-',app],check=True)
     subprocess.run([app/'Contents/MacOS/EeveeFriends','--check'],check=True)
     app.rename(output)

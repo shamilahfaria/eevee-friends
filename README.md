@@ -4,9 +4,17 @@
 
 A native Mac menu-bar app for the Eevee family. Drag a pet to another spot and it pads back to the bottom of your screen. Right-click for a trick, or leave the family to wander, sit, and play on its own.
 
-**Public source edition · artist review.** The player and animation tools for all nine companions are here. The finished personal edition combines Cachomon and team's Shimeji sprites, adaptations of their animation drawings, and Pokémon artwork. Distribution of the illustrated app and previews is pending permission. This repo provides the code for local builds with separately obtained art.
+[![Download Eevee Friends for Mac](docs/download.svg)](https://github.com/shamilahfaria/eevee-friends/releases/latest/download/Eevee-Friends-macOS.zip)
 
-[Download the source ZIP](https://github.com/shamilahfaria/eevee-friends/archive/refs/heads/main.zip) · [Artwork and credits](ARTWORK.md) · [Cachomon's official site](https://cachomon.com/)
+**macOS 12 or later · Apple Silicon and Intel.** Unzip the download and open **Eevee Friends**. An original illustrated starter Eevee appears on your desktop. The app is ad-hoc signed and has not been notarized by Apple.
+
+[Watch Eevee in the wildflower meadow](https://shamilahfaria.github.io/eevee-friends/#film) · [Visit the meadow splash page](https://shamilahfaria.github.io/eevee-friends/) · [Release notes](https://github.com/shamilahfaria/eevee-friends/releases/latest) · [Artist credits](ARTWORK.md)
+
+### Add the original companions
+
+Get the **Evolvable Eevee Shimeji** pack from [Cachomon](https://cachomon.com/), extract it, then open the **🐾 menu → Choose Shimeji pack…** and select the folder containing `img`. Keep that folder on your Mac. This adds the pack’s Eevee, Espeon, Sylveon, Umbreon and variants.
+
+The personal nine-pet edition includes original and adapted drawings by other artists. Public distribution of that bundle is pending permission. The following table describes tricks from the personal edition.
 
 ## Meet the family
 

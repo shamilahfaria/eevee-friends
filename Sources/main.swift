@@ -10,9 +10,7 @@ struct Pose: Decodable {
     let file: String
     let x, y, ticks, speed: Int
 }
-let resource = Bundle.main.resourceURL!
-let shimejiPets = try PropertyListDecoder().decode([String:[String:[Pose]]].self,
-    from: Data(contentsOf: resource.appendingPathComponent("Pets.plist")))
+var (resource, shimejiPets) = loadArtwork()
 let slackPets = (try? PropertyListDecoder().decode([String:[String:[Pose]]].self,
     from: Data(contentsOf: resource.appendingPathComponent("Slack.plist")))) ?? shimejiPets
 let hasPixelArt = FileManager.default.fileExists(atPath: resource.appendingPathComponent("Slack.plist").path)
@@ -23,7 +21,7 @@ let displayScale: [String:CGFloat] = ["Eevee":112.0/100, "Vaporeon":120.0/136,
     "Jolteon":119.0/111, "Flareon":119.0/114, "Espeon":120.0/117,
     "Umbreon":119.0/112, "Leafeon":121.0/123, "Glaceon":122.0/112, "Sylveon":121.0/123]
 let playNames = ["Eevee":"Wave hello", "Sylveon":"Ribbon twirl", "Espeon":"Float a berry", "Umbreon":"Glow your rings", "Jolteon":"Thunderbolt", "Flareon":"Puff a flame", "Vaporeon":"Play with a bubble", "Glaceon":"Blow a snow crystal", "Leafeon":"Blow a leaf"]
-let evolutions = pets.keys.filter { !$0.contains("_") }.sorted()
+var evolutions: [String] { pets.keys.filter { !$0.contains("_") }.sorted() }
 var images = [String:NSImage]()
 func sprite(_ pet: String, _ file: String) -> NSImage {
     let key = pet + "/" + file
@@ -148,6 +146,9 @@ final class Controller: NSObject, NSApplicationDelegate {
         status.button?.title = "🐾"
         status.button?.toolTip = "Eevee Friends"
         let menu = NSMenu()
+        if Bundle.main.bundleIdentifier == "local.eeveefriends.player" {
+            menu.addItem(withTitle:"Choose Shimeji pack…",action:#selector(choosePack),keyEquivalent:"").target = self
+        }
         menu.addItem(withTitle:"Add all available Eeveelutions", action:#selector(addFamily), keyEquivalent:"").target = self
         menu.addItem(.separator())
         let style = menu.addItem(withTitle:"Use Slackmoji sprites", action:#selector(toggleStyle(_:)), keyEquivalent:"")
@@ -168,6 +169,18 @@ final class Controller: NSObject, NSApplicationDelegate {
         timer = Timer.scheduledTimer(withTimeInterval:0.04,repeats:true) { [weak self] _ in
             self?.windows.forEach { ($0.contentView as? PetView)?.step() }
         }
+    }
+    @objc func choosePack() {
+        guard let selected = pickOriginalPack() else { return }
+        windows.forEach { $0.close() }
+        windows.removeAll()
+        images.removeAll()
+        resource = selected.0
+        shimejiPets = selected.1
+        pets = selected.1
+        timer?.invalidate()
+        if let item = status { NSStatusBar.system.removeStatusItem(item) }
+        applicationDidFinishLaunching(Notification(name:NSApplication.didFinishLaunchingNotification))
     }
     @objc func toggleStyle(_ item: NSMenuItem) {
         let useSlackmoji = item.state == .off
@@ -204,7 +217,7 @@ final class Controller: NSObject, NSApplicationDelegate {
     }
 }
 if CommandLine.arguments.contains("--check") {
-    precondition(!evolutions.isEmpty && Set(shimejiPets.keys) == Set(slackPets.keys))
+    precondition(!pets.isEmpty && Set(shimejiPets.keys) == Set(slackPets.keys))
     for (pet, actions) in Array(slackPets) + Array(shimejiPets) {
         for frames in actions.values {
             for p in frames {
